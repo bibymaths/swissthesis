@@ -1,0 +1,88 @@
+% A chapter that reproduces a published article
+\chapterinfo
+  {Journal of Examples, 2030 Jan;1(1):1--10}
+  {Firstname Lastname\aff{1}, Second Author\aff{1,2},
+   Third Author\aff{2}, Senior Author\aff{1}}
+  {\affil{1}{Department of Something, Your University, City, Country}
+   \affil{2}{Institute of Something Else, Another University, City,
+     Country}}
+\chapter{A method chapter based on a published article}
+\label{chap:method}
+
+\begin{summary}
+A short abstract of the article goes here. It is set in a single, narrow
+column on its own page directly after the chapter opener. \lipsum[1]
+
+\lipsum[2]
+\end{summary}
+
+\section{Introduction}
+\lipsum[3-4]
+Equations are numbered within the chapter and use sans-serif letters and
+figures that match the text:
+\begin{equation}
+  P(D \mid x) = \frac{P(x \mid D)\,P(D)}{\sum_{k} P(x \mid k)\,P(k)} .
+  \label{eq:bayes}
+\end{equation}
+Equation~\eqref{eq:bayes} is Bayes' rule\autocite{example2019book}.
+
+\begin{figure}[t]
+  \caption{A column-wide figure. The label sits on its own line in the
+    secondary colour; the caption text follows in the small size.}
+  \label{fig:column}
+  \centering
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \draw[thesissecondarylight] (0,0) -- (52,0) (0,0) -- (0,30);
+    \foreach \x/\y in {4/6,10/9,16/13,22/12,28/18,34/21,40/24,46/27}
+      \fill[thesissecondary] (\x,\y) circle (0.9);
+    \draw[thesisaccent, line width=0.8pt] (2,5) -- (50,28);
+    \node[font=\footnotesize, anchor=north] at (26,-1) {Predictor};
+    \node[font=\footnotesize, rotate=90, anchor=south] at (-1,15) {Response};
+  \end{tikzpicture}
+\end{figure}
+
+\section{Material and methods}
+\subsection{Data}
+\lipsum[5]
+\subsection{Statistical analysis}
+\lipsum[6-7]
+
+\section{Results}
+\lipsum[8]
+Figure~\ref{fig:column} shows the relation between the two variables;
+Table~\ref{tab:results} summarises the numbers.
+
+\begin{table}[t]
+  \caption{Tables use booktabs rules and the small size.}
+  \label{tab:results}
+  \small
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Data set        & $n$     & AUC  \\
+    \midrule
+    Data set A      & 1\,250  & 0.71 \\
+    Data set B      & 3\,400  & 0.78 \\
+    Combined        & 4\,650  & 0.82 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\lipsum[9-11]
+
+\section{Discussion}
+\lipsum[12-14]
+
+\section{Acknowledgements}
+We thank \dots
+
+\chapterreferences
+
+\clearpage
+\supplementary
+\section{Supplementary material}
+\begin{figure}[h]
+  \caption{Supplementary figures are numbered S1, S2, \dots}
+  \centering
+  \includegraphics[width=\linewidth]{example-image-a}
+\end{figure}
+\lipsum[15]

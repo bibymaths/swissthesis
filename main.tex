@@ -1,0 +1,93 @@
+% !TEX program = xelatex
+% ---------------------------------------------------------------------------
+%  swissthesis — example document
+%  Compile with XeLaTeX (or LuaLaTeX) + Biber. On Overleaf the bundled
+%  latexmkrc selects XeLaTeX automatically.
+% ---------------------------------------------------------------------------
+\documentclass[
+  paper=thesis,      % thesis (170 x 240 mm) | b5 | a4
+  twocolumn=true,    % two-column running text
+  edgestrip=true,    % decorative stripe on the left edge
+  chaptermarks=true, % chapter tab inside the stripe
+  numbered=false,    % unnumbered section headings
+  language=english,
+]{swissthesis}
+
+% Optional: change the palette
+% \definecolor{thesisaccent}{HTML}{F8ABA6}
+% \definecolor{thesissecondary}{HTML}{718F99}
+
+\usepackage{siunitx}
+\usepackage{lipsum}   % placeholder text only; remove when writing
+
+\addbibresource{references.bib}
+
+% ---------------------------------------------------------------------------
+%  Title matter
+% ---------------------------------------------------------------------------
+\title{A title for your thesis that may run over several lines}
+\author{Firstname Lastname}
+\translatedtitle{Optional: the title in a second language, set small
+  in the margin of the cover and title page}
+\thesistype{Thesis}
+\promotiontext{%
+  submitted in fulfilment of the requirements for the degree of Doctor
+  at Your University, on the authority of the Rector Magnificus,
+  Prof.\ dr.\ A.\ Rector, to be defended in public on Monday 1~January
+  2030 at 10.00 hrs
+
+  by
+
+  Firstname Middlename Lastname\\
+  born on 1~January 1990 in Placename}
+
+\supervisor{Supervisor}{Prof.\ dr.\ A.\ B.\ Supervisor}
+\supervisor{Co-supervisor}{Dr.\ C.\ D.\ Cosupervisor}
+\supervisor{Assessment committee}{Prof.\ dr.\ E.\ Member\\
+  Prof.\ dr.\ F.\ Member\\ Dr.\ G.\ Member}
+
+\imprint{%
+  ISBN 000-00-0000-000-0\\
+  Printed by Printer Name\\
+  Cover and layout: Your Name\\[\baselineskip]
+  \copyright\ 2030 Firstname Lastname. All rights reserved.}
+
+% ---------------------------------------------------------------------------
+\begin{document}
+
+\frontmatter
+\makecover            % accent-coloured front cover
+\maketitlepage        % dark title page with the formal promotion text
+\makesupervisorpage   % supervisors, committee and imprint
+
+\tableofcontents
+\input{frontmatter/preface}
+\input{frontmatter/outline}
+
+\mainmatter
+\input{chapters/01-introduction}
+
+\part{Methods}
+\input{chapters/02-paper-chapter}
+
+\part{Applications}
+\input{chapters/03-second-paper}
+
+\part{Discussion}
+\input{chapters/04-discussion}
+
+\backmatter
+\input{backmatter/summary}
+\input{backmatter/summary-second-language}
+\input{backmatter/acknowledgements}
+\input{backmatter/publications}
+\input{backmatter/about-the-author}
+
+\colophon{%
+  This thesis was typeset with \LaTeX\ using the \texttt{swissthesis}
+  class. Text is set in Inter (SIL Open Font Licence).
+
+  Replace this text with printing details, funding acknowledgements
+  and copyright notices.}
+
+\end{document}
